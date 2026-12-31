@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Twake Reborn — Loading latest release</title>
+<style>body{background:#171b23;color:#e8d2a0;font:17px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}main{max-width:25rem;padding:1.5rem}a{color:#e8d2a0}</style>
+</head><body><main><h1>Twake Reborn</h1><p id="status">Checking for the latest game release…</p>
+<p><a id="fallback" href="twake-540541f24f1e.html">Play the current release</a></p></main>
+<script>
+(async function () {
+  const fallback = "twake-540541f24f1e.html";
+  const status = document.getElementById("status");
+  let target = fallback;
+  try {
+    const response = await fetch("latest.json?check=" + Date.now(), {cache:"no-store"});
+    if (!response.ok) throw new Error("Version check failed");
+    const info = await response.json();
+    if (typeof info.page !== "string" || !/^twake-[0-9a-f]{7,40}\.html$/.test(info.page)) throw new Error("Invalid release");
+    target = info.page;
+  } catch (error) {
+    status.textContent = "Version check unavailable. Opening the last known release…";
+  }
+  document.getElementById("fallback").href = target;
+  location.replace(target);
+})();
+</script></body></html>
